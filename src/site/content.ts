@@ -106,3 +106,118 @@ export const toolGroups = [
   { group: "SBOM and components", tools: ["CycloneDX", "SPDX", "Dependency-Track"] },
   { group: "Work and documentation", tools: ["Jira", "Confluence", "SharePoint"] },
 ];
+
+// ---------------------------------------------------------------------------
+// Homepage copy. The storyline and its reasoning live in WEBSITE.md; change it there first.
+// ---------------------------------------------------------------------------
+
+export const CTA = { label: "Book a walkthrough", subject: "Walkthrough request" };
+export const PARTNER_SUBJECT = "Partnership";
+
+export const hero = {
+  title: "Know where every product stands on cybersecurity",
+  lead: "Cyvidence is the system of record for product cybersecurity. Built for CISOs and CIOs who answer to the board for products sold in the EU.",
+  secondary: "See how it works",
+};
+
+export const shift = {
+  eyebrow: "Why now",
+  title: "Product cybersecurity is now a board-level obligation",
+  lead: "Under NIS2, management bodies approve cybersecurity measures and can be held liable for them. The Cyber Resilience Act makes it a condition for selling in the EU, with fines up to €15 million or 2.5% of global turnover. From December 2026, software falls under product liability.",
+  note: "Key application dates. Scope depends on the product and the company; always check the official texts.",
+  bridge: "So the board asks. The question is how long the answer takes.",
+};
+
+export const moment = {
+  eyebrow: "The quarterly review",
+  title: "The board review is in two weeks. The answer is spread across your product teams.",
+  questions: ["Where does each product stand?", "Which risks are open, and what are we doing about them?"],
+  body: "Your team collects status from product teams, spreadsheets and scanner exports. By the meeting the deck is out of date, and nobody can show why a risk was accepted last year.",
+  bridge: "Now picture the same review with the record already in place.",
+};
+
+export const promised = {
+  eyebrow: "With Cyvidence",
+  title: "Readiness that is current on the day you are asked",
+  body: "For each product and release you see which laws apply, where it falls short, which risks are open and the countermeasure behind each one. The history is there too, version by version.",
+  kicker: "The board report becomes a view, not a project.",
+};
+
+export const how = {
+  eyebrow: "How it works",
+  title: "From scattered status to a record that keeps itself",
+  steps: [
+    {
+      verb: "Understand",
+      text: "Your products, versions and components, with the EU laws that apply to each.",
+    },
+    {
+      verb: "Assess",
+      text: "Readiness per product and law. AI cross-checks your evidence against the templates and flags gaps; your people decide.",
+    },
+    {
+      verb: "Act",
+      text: "Each risk gets a countermeasure, an owner and a priority by deadline. Decisions are versioned, so you can show later why a risk was accepted.",
+    },
+    {
+      verb: "Document",
+      text: "The development lifecycle documents itself. Requirements, scan results, SBOMs, tests and releases flow in from the tools teams already use, tied to the right product and release.",
+    },
+  ],
+  toolsNote: "Tool names are examples of what teams use today.",
+  bridge: "This scales because the laws overlap more than they appear to.",
+};
+
+export const different = {
+  eyebrow: "Why it is different",
+  title: "Eight laws draw on the same twelve kinds of evidence",
+  lead: "Each regulation asks for its own mix. Cyvidence keeps one evidence base per release and maps it to each law, so teams document once instead of once per regulation.",
+  bridge: "A few questions usually come next.",
+};
+
+export const objections = {
+  title: "Questions security leaders ask us",
+  items: [
+    {
+      q: "Does this make us compliant?",
+      a: "No tool can. Cyvidence produces the evidence and shows where it falls short. Formal conformity assessment stays where the law requires it.",
+    },
+    {
+      q: "We already have a GRC tool.",
+      a: "GRC tools track the organisation. Cyvidence tracks each product and release, and can feed the organisational view.",
+    },
+    {
+      q: "Can our security partner work in it?",
+      a: "Yes. Consultancies and auditors review and sign off in the same record, tied to the product version they covered.",
+    },
+  ],
+};
+
+export const audiences = {
+  title: "Who it is for",
+  items: [
+    {
+      title: "Connected-product manufacturers",
+      image: "manufacturer" as const,
+      text: "Machines, gateways, building and energy systems. Firmware, apps and cloud services in one portfolio.",
+      chips: ["Industrial machinery", "Automation", "Building technology", "Energy", "Marine", "Medical devices"],
+    },
+    {
+      title: "Software companies selling into the EU",
+      image: "software" as const,
+      text: "SaaS, apps and platforms that fall under the same rules, including suppliers to banks and insurers.",
+      chips: ["SaaS platforms", "Mobile and desktop apps", "IoT and cloud platforms", "Embedded software"],
+    },
+  ],
+};
+
+export const finalCta = {
+  title: "See your portfolio the way your board will",
+  body: "A short walkthrough with a sample portfolio: readiness, open risks and the evidence behind them.",
+};
+
+export const footer = {
+  disclaimer:
+    "Cyvidence helps companies that build digital products understand, improve and prove their cybersecurity. It does not replace formal conformity assessment where the law requires one.",
+  partnerLabel: "Security partners",
+};

@@ -1,45 +1,54 @@
 import { useState } from "react";
-import {
-  ArrowRight,
-  CalendarClock,
-  Check,
-  Eye,
-  FileCheck2,
-  Gauge,
-  LayoutTemplate,
-  ListChecks,
-  Sparkles,
-  Workflow,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, CalendarClock, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { CRA_FULL_APPLICATION, categories, mailto, regulations, timeline, toolGroups } from "./content";
-import { ManufacturerVisual, PartnerVisual, SoftwareVisual } from "./audience-visuals";
+import {
+  CRA_FULL_APPLICATION,
+  CTA,
+  PARTNER_SUBJECT,
+  audiences,
+  categories,
+  different,
+  finalCta,
+  footer,
+  hero,
+  how,
+  mailto,
+  moment,
+  objections,
+  promised,
+  regulations,
+  shift,
+  timeline,
+  toolGroups,
+} from "./content";
+import { SoftwareVisual } from "./release-timeline";
 import { HeroMock } from "./hero-mock";
-import { Logo, LogoMark } from "./logo";
+import { Logo } from "./logo";
+import { ProductRecord } from "./product-record";
+// Imagery is generated in Figma (file "Cyvidence Marketing Imagery") and exported as WebP. See WEBSITE.md.
+import boardReviewImg from "@/assets/images/board-review.webp";
+import ctaWavesImg from "@/assets/images/cta-waves.webp";
+import manufacturerImg from "@/assets/images/manufacturer.webp";
+import shiftShieldImg from "@/assets/images/shift-shield.webp";
+import softwareImg from "@/assets/images/software.webp";
 
-const CONTACT_SUBJECT = "Introduction to Cyvidence";
+const audienceImages = { manufacturer: manufacturerImg, software: softwareImg } as const;
 
-function SectionHeader({
-  eyebrow,
-  title,
-  lead,
-  center,
-  className,
-}: {
-  eyebrow: string;
-  title: string;
-  lead?: string;
-  center?: boolean;
-  className?: string;
-}) {
+// Section order and copy follow the homepage outline in WEBSITE.md. Each section answers one reader question
+// and ends with a bridge line that sets up the next one.
+
+function Eyebrow({ children, className }: { children: string; className?: string }) {
+  return <p className={cn("text-label-md text-muted-foreground", className)}>{children}</p>;
+}
+
+function Bridge({ children, className }: { children: string; className?: string }) {
   return (
-    <div className={cn("mb-12 flex max-w-2xl flex-col gap-4 md:mb-16", center && "mx-auto items-center text-center", className)}>
-      <p className="text-label-md text-muted-foreground">{eyebrow}</p>
-      <h2 className="text-heading-md md:text-heading-lg text-balance">{title}</h2>
-      {lead && <p className="text-body-lg text-muted-foreground text-pretty">{lead}</p>}
-    </div>
+    <p className={cn("mt-16 flex items-center gap-2 text-label-md text-muted-foreground md:mt-20", className)}>
+      <ArrowDown className="size-4" aria-hidden />
+      {children}
+    </p>
   );
 }
 
@@ -47,6 +56,12 @@ function daysUntil(date: string) {
   const ms = new Date(date + "T00:00:00").getTime() - Date.now();
   return Math.ceil(ms / 86_400_000);
 }
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fmtDate = (iso: string) => {
+  const d = new Date(iso + "T00:00:00");
+  return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+};
 
 export function Nav() {
   return (
@@ -57,24 +72,25 @@ export function Nav() {
         </a>
         <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
           {[
-            ["Platform", "#platform"],
-            ["Integrations", "#integrations"],
+            ["Why now", "#why-now"],
+            ["How it works", "#how"],
             ["Regulations", "#regulations"],
-            ["Who it is for", "#partners"],
+            ["Who it is for", "#who"],
           ].map(([label, href]) => (
             <a key={href} href={href} className="text-label-md text-muted-foreground transition-colors hover:text-foreground">
               {label}
             </a>
           ))}
         </nav>
-        <ButtonLink href={mailto(CONTACT_SUBJECT)} size="sm" className="ml-auto">
-          Talk to us
+        <ButtonLink href={mailto(CTA.subject)} size="sm" className="ml-auto">
+          {CTA.label}
         </ButtonLink>
       </div>
     </header>
   );
 }
 
+// 1. What is this, is it for me?
 export function Hero() {
   const days = daysUntil(CRA_FULL_APPLICATION);
   return (
@@ -84,20 +100,15 @@ export function Hero() {
           <CalendarClock aria-hidden />
           {days > 0 ? `The Cyber Resilience Act applies in full in ${days} days` : "The Cyber Resilience Act now applies in full"}
         </Badge>
-        <h1 className="max-w-4xl text-heading-md sm:text-heading-lg lg:text-display-xl text-balance">
-          Know where every product stands on cybersecurity
-        </h1>
-        <p className="mt-6 max-w-2xl text-body-lg text-muted-foreground text-pretty">
-          Cyvidence gives CISOs and CIOs one place to understand, assess, act on and document the cybersecurity of
-          their whole product portfolio. Ready for EU regulation, and for real attacks.
-        </p>
+        <h1 className="max-w-4xl text-heading-md sm:text-heading-lg lg:text-display-xl text-balance">{hero.title}</h1>
+        <p className="mt-6 max-w-2xl text-body-lg text-muted-foreground text-pretty">{hero.lead}</p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={mailto(CONTACT_SUBJECT)} size="lg">
-            Talk to us
+          <ButtonLink href={mailto(CTA.subject)} size="lg">
+            {CTA.label}
             <ArrowRight />
           </ButtonLink>
-          <ButtonLink href="#platform" size="lg" variant="outline">
-            See how it works
+          <ButtonLink href="#how" size="lg" variant="outline">
+            {hero.secondary}
           </ButtonLink>
         </div>
         <div className="mt-16 w-full max-w-5xl md:mt-20">
@@ -108,222 +119,158 @@ export function Hero() {
   );
 }
 
-const pillars = [
-  {
-    icon: Eye,
-    verb: "Understand",
-    title: "Know what you have, and what applies",
-    text: "Every product, version and supplier in one portfolio, with the EU regulations that apply to each one, today and as the rules change.",
-  },
-  {
-    icon: Gauge,
-    verb: "Assess",
-    title: "See where you stand",
-    text: "Readiness for every product and regulation at a glance. AI finds the gaps before an auditor, a customer or an attacker does.",
-  },
-  {
-    icon: ListChecks,
-    verb: "Act",
-    title: "Fix what matters first",
-    text: "Prioritise by risk and deadline, give every gap an owner, and bring in independent experts when a product needs a second opinion.",
-  },
-  {
-    icon: FileCheck2,
-    verb: "Document",
-    title: "Prove it, any time",
-    text: "Versioned evidence for every release, ready for regulators, customers, the board and, if it comes to it, liability claims.",
-  },
-];
-
-export function Platform() {
+// 2. Why now? One statement and the dated milestones behind it.
+export function Shift() {
   return (
-    <section id="platform" className="py-24">
-      <div className="container-page">
-        <SectionHeader
-          eyebrow="The platform"
-          title="Portfolio cybersecurity, from blind spots to proof"
-          lead="One system for the questions security leaders get every week: what do we have, how exposed are we, what do we fix first, and can we prove it."
-        />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((p, i) => (
-            <div key={p.verb} className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-secondary">
-                  <p.icon className="size-5" aria-hidden />
-                </span>
-                <span className="text-code-sm text-muted-foreground">0{i + 1}</span>
-              </div>
-              <div className="flex flex-col gap-2">
-                <p className="text-label-md text-muted-foreground">{p.verb}</p>
-                <h3 className="text-title-lg text-balance">{p.title}</h3>
-              </div>
-              <p className="text-body-sm text-muted-foreground">{p.text}</p>
-            </div>
-          ))}
+    <section id="why-now" className="dark relative overflow-hidden bg-background py-24 text-foreground md:py-32">
+      <img
+        src={shiftShieldImg}
+        alt=""
+        width={1536}
+        height={864}
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute top-0 right-0 hidden w-[min(62%,980px)] select-none [mask-image:linear-gradient(to_right,transparent,black_35%,black_70%,transparent),linear-gradient(to_bottom,black_60%,transparent)] [mask-composite:intersect] lg:block"
+      />
+      <div className="container-page relative">
+        <div className="flex max-w-xl flex-col gap-5">
+          <Eyebrow>{shift.eyebrow}</Eyebrow>
+          <h2 className="text-heading-md md:text-heading-lg text-balance">{shift.title}</h2>
+          <p className="text-body-lg text-muted-foreground text-pretty">{shift.lead}</p>
         </div>
-      </div>
-    </section>
-  );
-}
 
-export function Problem() {
-  return (
-    <section id="problem" className="bg-muted/50 py-24">
-      <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <SectionHeader
-          className="mb-0 md:mb-0"
-          eyebrow="Why it matters"
-          title="Today, a simple question takes weeks to answer"
-          lead="Product security knowledge is spread across teams, tools and inboxes. When a regulator, a customer or the board asks for proof, every product turns into a manual project, and the answer is outdated by the time it is ready."
-        />
-        <figure className="rounded-3xl bg-primary px-8 py-12 text-primary-foreground shadow-lg md:px-12">
-          <blockquote className="text-heading-sm md:text-heading-md text-balance">
-            “Show me that our products are cybersecure, and how we know.”
-          </blockquote>
-          <figcaption className="mt-5 text-body-sm opacity-70">Your regulator, your largest customer or your board</figcaption>
-        </figure>
-      </div>
-    </section>
-  );
-}
-
-const outcomes = ["Portfolio dashboard", "Regulatory files per product", "Audit trail for every release", "Board-ready reporting"];
-
-export function Integrations() {
-  return (
-    <section id="integrations" className="py-24">
-      <div className="container-page">
-        <SectionHeader
-          eyebrow="Integrations"
-          title="Developers keep their tools. You get the portfolio view."
-          lead="Scan results, SBOMs, tickets and documents flow in from the tools your teams already use. Evidence is captured as they work, tied to the right product and release, and rolled up into one picture for security leadership."
-        />
-        <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1.2fr)_auto_minmax(0,0.8fr)_auto_minmax(0,1fr)]">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            {toolGroups.map((g) => (
-              <div key={g.group} className="rounded-xl border border-border bg-card p-4 shadow-xs">
-                <p className="text-label-md">{g.group}</p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {g.tools.map((t) => (
-                    <Badge key={t} variant="secondary">
-                      {t}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <ArrowRight className="mx-auto size-5 rotate-90 text-muted-foreground lg:rotate-0" aria-hidden />
-
-          <div className="flex flex-col items-center gap-4 rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground shadow-xl">
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-primary-foreground">
-              <LogoMark className="size-8 [&_rect]:fill-primary [&_path]:stroke-primary-foreground [&_circle]:fill-primary-foreground" />
-            </span>
-            <p className="text-title-lg">Cyvidence</p>
-            <p className="text-body-sm opacity-75">One versioned record for every product</p>
-          </div>
-
-          <ArrowRight className="mx-auto size-5 rotate-90 text-muted-foreground lg:rotate-0" aria-hidden />
-
-          <ul className="flex flex-col gap-3">
-            {outcomes.map((o) => (
-              <li key={o} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 shadow-xs">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-success-subtle">
-                  <Check className="size-3.5 text-success" aria-hidden />
-                </span>
-                <span className="text-label-md">{o}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="mt-8 text-caption text-muted-foreground">
-          Tool names are examples of what teams use today. Tell us about your stack.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const fmtDate = (iso: string) => {
-  const d = new Date(iso + "T00:00:00");
-  return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-};
-
-export function WhyNow() {
-  return (
-    <section id="why-now" className="dark bg-background py-24 text-foreground">
-      <div className="container-page">
-        <SectionHeader
-          eyebrow="Why now"
-          title="The deadlines are set"
-          lead="EU product laws now expect cybersecurity evidence for every product you sell, while AI makes attacks faster and cheaper. Under the Cyber Resilience Act alone, fines reach €15 million or 2.5% of global annual turnover."
-        />
-        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-16 grid border-t border-border sm:grid-cols-2 lg:grid-cols-7">
           {timeline.map((t) => {
             const now = daysUntil(t.date) <= 0;
             return (
-              <li
-                key={t.date + t.law}
-                className={cn(
-                  "flex flex-col gap-3 rounded-2xl border p-5",
-                  now ? "border-border bg-card" : "border-border/60 bg-transparent",
-                )}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <time dateTime={t.date} className="text-code-sm text-muted-foreground">
-                    {fmtDate(t.date)}
-                  </time>
-                  {now ? <Badge variant="success">Applies now</Badge> : <Badge variant="outline">Upcoming</Badge>}
-                </div>
-                <p className="text-title-md">{t.law}</p>
+              <li key={t.date + t.law} className="relative flex flex-col gap-2 border-b border-border py-5 pr-4 lg:border-b-0 lg:pt-6">
+                <span
+                  className={cn(
+                    "absolute -top-[5px] left-0 hidden size-2.5 rounded-full lg:block",
+                    now ? "bg-foreground" : "border border-muted-foreground bg-background",
+                  )}
+                  aria-hidden
+                />
+                <time dateTime={t.date} className={cn("text-code-sm", now ? "text-foreground" : "text-muted-foreground")}>
+                  {fmtDate(t.date)}
+                  {now && <span className="ml-2 text-success">applies</span>}
+                </time>
+                <p className="text-label-md">{t.law}</p>
                 <p className="text-body-sm text-muted-foreground">{t.what}</p>
               </li>
             );
           })}
-          <li className="flex flex-col justify-center gap-2 rounded-2xl border border-dashed border-border/60 p-5">
-            <p className="text-title-md">And it does not stop</p>
-            <p className="text-body-sm text-muted-foreground">Harmonised standards and sector rules keep arriving.</p>
-          </li>
         </ol>
-        <p className="mt-6 text-caption text-muted-foreground">
-          Key application dates for manufacturers. Scope depends on the product; always check the official texts.
-        </p>
+        <p className="mt-6 text-caption text-muted-foreground">{shift.note}</p>
+        <Bridge>{shift.bridge}</Bridge>
       </div>
     </section>
   );
 }
 
-const simplifiers = [
-  {
-    icon: LayoutTemplate,
-    title: "Standard templates",
-    text: "Every evidence area comes with a template built on the regulations and harmonised standards behind it, such as IEC 62443. Teams fill in what is specific to their product, not a blank page.",
-  },
-  {
-    icon: Workflow,
-    title: "Integrations",
-    text: "Scan results, SBOMs, tickets and test reports flow in from the tools your developers already use, and land in the right area for the right release.",
-  },
-  {
-    icon: Sparkles,
-    title: "Security AI",
-    text: "AI drafts content, cross-checks it against every regulation that applies and flags gaps. Your people review and approve every decision.",
-  },
-];
+// 3. Do you get my situation? A text-led scene, no product.
+export function Moment() {
+  return (
+    <section id="problem" className="py-24 md:py-32">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <div>
+          <Eyebrow>{moment.eyebrow}</Eyebrow>
+          <h2 className="mt-4 text-heading-md md:text-heading-lg text-balance">{moment.title}</h2>
+          <div className="mt-10 flex flex-col gap-2 border-l-2 border-foreground pl-6">
+            {moment.questions.map((q) => (
+              <p key={q} className="text-heading-sm text-balance">
+                {q}
+              </p>
+            ))}
+          </div>
+          <p className="mt-10 text-body-lg text-muted-foreground text-pretty">{moment.body}</p>
+          <Bridge>{moment.bridge}</Bridge>
+        </div>
+        <img
+          src={boardReviewImg}
+          alt="A security leader reviewing a status dashboard in an office at dusk"
+          width={1536}
+          height={864}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[4/3] w-full rounded-3xl object-cover object-[60%_center] shadow-lg"
+        />
+      </div>
+    </section>
+  );
+}
 
+// 4. What would good look like? One product record, shown large.
+export function PromisedLand() {
+  return (
+    <section id="record" className="bg-muted/50 py-24 md:py-32">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
+        <div className="flex flex-col gap-5">
+          <Eyebrow>{promised.eyebrow}</Eyebrow>
+          <h2 className="text-heading-md md:text-heading-lg text-balance">{promised.title}</h2>
+          <p className="text-body-lg text-muted-foreground text-pretty">{promised.body}</p>
+          <p className="text-title-lg">{promised.kicker}</p>
+        </div>
+        <ProductRecord />
+      </div>
+    </section>
+  );
+}
+
+// 5. How do I get there? A numbered sequence; step 4 shows the lifecycle documenting itself.
+export function HowItWorks() {
+  return (
+    <section id="how" className="py-24 md:py-32">
+      <div className="container-page">
+        <div className="mb-14 flex max-w-2xl flex-col gap-4">
+          <Eyebrow>{how.eyebrow}</Eyebrow>
+          <h2 className="text-heading-md md:text-heading-lg text-balance">{how.title}</h2>
+        </div>
+
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
+          <ol className="flex flex-col">
+            {how.steps.map((s, i) => (
+              <li key={s.verb} className="grid grid-cols-[48px_minmax(0,1fr)] gap-4 border-t border-border py-6">
+                <span className="text-code-sm text-muted-foreground">0{i + 1}</span>
+                <div className="flex flex-col gap-2">
+                  <h3 className="text-title-lg">{s.verb}</h3>
+                  <p className="text-body-md text-muted-foreground text-pretty">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
+            <p className="text-label-md text-muted-foreground">04 Document, as teams ship</p>
+            <SoftwareVisual />
+            <div className="flex flex-wrap gap-1.5">
+              {toolGroups.flatMap((g) => g.tools).map((t) => (
+                <Badge key={t} variant="secondary">
+                  {t}
+                </Badge>
+              ))}
+            </div>
+            <p className="text-caption text-muted-foreground">{how.toolsNote}</p>
+          </div>
+        </div>
+        <Bridge>{how.bridge}</Bridge>
+      </div>
+    </section>
+  );
+}
+
+// 6. Why not my current way? The regulation and evidence-area matrix.
 export function Regulations() {
   const [hover, setHover] = useState<{ row?: string; col?: number }>({});
   const colCount = (id: number) => regulations.filter((r) => r.uses.includes(id as never)).length;
   return (
-    <section id="regulations" className="bg-muted/50 py-24">
+    <section id="regulations" className="bg-muted/50 py-24 md:py-32">
       <div className="container-page">
-        <SectionHeader
-          eyebrow="One record, every regulation"
-          title="Eight regulations. Twelve evidence areas. One workflow."
-          lead="Each law draws on a different mix of the same evidence. Mapping it by hand, product by product and release by release, is a full-time job. Cyvidence covers every area and keeps it all in sync."
-        />
+        <div className="mb-12 flex max-w-2xl flex-col gap-4 md:mb-16">
+          <Eyebrow>{different.eyebrow}</Eyebrow>
+          <h2 className="text-heading-md md:text-heading-lg text-balance">{different.title}</h2>
+          <p className="text-body-lg text-muted-foreground text-pretty">{different.lead}</p>
+        </div>
 
         <div className="overflow-x-auto rounded-3xl border border-border bg-card shadow-lg" onMouseLeave={() => setHover({})}>
           <table className="w-full min-w-[800px] border-collapse md:min-w-[920px] text-left">
@@ -422,92 +369,62 @@ export function Regulations() {
           </table>
         </div>
         <p className="mt-4 text-caption text-muted-foreground">
-          <span className="md:hidden">Swipe to see all twelve areas. </span><span className="hidden md:inline">Hover a regulation or an evidence area to trace it. </span> Scope depends on the product; Cyvidence shows only what applies to
-          yours.
+          <span className="md:hidden">Swipe to see all twelve areas. </span>
+          <span className="hidden md:inline">Hover a regulation or an evidence area to trace it. </span>
+          Scope depends on the product; Cyvidence shows only what applies to yours.
         </p>
-
-        <div className="mt-16 flex max-w-2xl flex-col gap-3">
-          <h3 className="text-heading-sm">Complex underneath, simple to use</h3>
-          <p className="text-body-md text-muted-foreground">
-            Your teams never work in a matrix. They work through one guided flow per product, and three things do the heavy
-            lifting.
-          </p>
-        </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {simplifiers.map((x) => (
-            <div key={x.title} className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 shadow-sm">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-secondary">
-                <x.icon className="size-5" aria-hidden />
-              </span>
-              <h4 className="text-title-lg">{x.title}</h4>
-              <p className="text-body-sm text-muted-foreground">{x.text}</p>
-            </div>
-          ))}
-        </div>
+        <Bridge>{different.bridge}</Bridge>
       </div>
     </section>
   );
 }
 
-const audiences = [
-  {
-    id: "manufacturers",
-    eyebrow: "Manufacturers and industry",
-    title: "Every connected product, from machine to gateway",
-    text: "For security and technology leaders responsible for a portfolio of connected products. Your teams keep working in the tools they know; you see the whole picture and every deadline that applies.",
-    chips: ["Industrial machinery", "Automation", "Building technology", "Energy", "Marine", "Medical devices", "Automotive suppliers"],
-    cta: { label: "Talk to us", subject: CONTACT_SUBJECT },
-    Visual: ManufacturerVisual,
-  },
-  {
-    id: "software",
-    eyebrow: "Software and digital products",
-    title: "Security evidence that ships with every release",
-    text: "If you sell software in the EU, the same rules apply to you. Cyvidence turns the signals your pipelines already produce into evidence for each release, mapped to every regulation your customers and auditors ask about.",
-    chips: ["SaaS platforms", "Mobile and desktop apps", "IoT and cloud platforms", "Embedded software", "Suppliers to banks and insurers"],
-    cta: { label: "Talk to us", subject: CONTACT_SUBJECT },
-    Visual: SoftwareVisual,
-  },
-  {
-    id: "partners",
-    eyebrow: "Cybersecurity partners",
-    title: "Deliver assessments your clients can build on",
-    text: "Consultancies and auditors run scans, reviews and sign-offs for their clients in one place. Every comment is tied to the product version it covers, and clients see the result in their own portfolio.",
-    chips: ["Security consultancies", "Auditors", "Testing labs", "Compliance advisors"],
-    cta: { label: "Become a partner", subject: "Partnership" },
-    Visual: PartnerVisual,
-  },
-];
-
-export function Partners() {
+// 7. Will it fit how we work? Plain questions and answers, no cards.
+export function Objections() {
   return (
-    <section id="partners" className="py-24">
+    <section id="questions" className="py-24 md:py-32">
+      <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+        <h2 className="text-heading-md md:text-heading-lg text-balance">{objections.title}</h2>
+        <dl className="flex flex-col">
+          {objections.items.map((o) => (
+            <div key={o.q} className="grid gap-2 border-t border-border py-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-8">
+              <dt className="text-title-md">{o.q}</dt>
+              <dd className="text-body-md text-muted-foreground text-pretty">{o.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+// 8. Which version is me? Two short columns.
+export function Audiences() {
+  return (
+    <section id="who" className="border-t border-border py-24">
       <div className="container-page">
-        <SectionHeader
-          eyebrow="Who it is for"
-          title="For anyone who puts digital products on the EU market"
-          lead="Machine builders, software companies and the security experts who support them work from the same record."
-        />
-        <div className="flex flex-col gap-20 md:gap-28">
-          {audiences.map((a, i) => (
-            <div key={a.id} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-              <div className={cn("flex flex-col gap-5", i % 2 === 1 && "lg:order-last")}>
-                <p className="text-label-md text-muted-foreground">{a.eyebrow}</p>
-                <h3 className="text-heading-sm md:text-heading-md text-balance">{a.title}</h3>
-                <p className="text-body-lg text-muted-foreground text-pretty">{a.text}</p>
-                <div className="flex flex-wrap gap-2">
-                  {a.chips.map((c) => (
-                    <Badge key={c} variant="outline" className="h-7 px-3 text-label-sm">
-                      {c}
-                    </Badge>
-                  ))}
-                </div>
-                <ButtonLink href={mailto(a.cta.subject)} variant="link" className="h-auto self-start px-0 text-label-md">
-                  {a.cta.label}
-                  <ArrowRight />
-                </ButtonLink>
+        <Eyebrow className="mb-10">{audiences.title}</Eyebrow>
+        <div className="grid gap-12 md:grid-cols-2 md:gap-16">
+          {audiences.items.map((a) => (
+            <div key={a.title} className="flex flex-col gap-4">
+              <img
+                src={audienceImages[a.image]}
+                alt=""
+                width={1200}
+                height={675}
+                loading="lazy"
+                decoding="async"
+                className="mb-2 aspect-[16/9] w-full rounded-2xl object-cover"
+              />
+              <h3 className="text-heading-sm text-balance">{a.title}</h3>
+              <p className="text-body-lg text-muted-foreground text-pretty">{a.text}</p>
+              <div className="flex flex-wrap gap-2">
+                {a.chips.map((c) => (
+                  <Badge key={c} variant="outline" className="h-7 px-3 text-label-sm">
+                    {c}
+                  </Badge>
+                ))}
               </div>
-              <a.Visual />
             </div>
           ))}
         </div>
@@ -516,24 +433,29 @@ export function Partners() {
   );
 }
 
+// 9. What next?
 export function FinalCta() {
   return (
     <section className="pb-24">
       <div className="container-page">
-        <div className="flex flex-col items-center rounded-4xl bg-primary px-6 py-16 text-center text-primary-foreground md:py-24">
-          <h2 className="max-w-3xl text-heading-md md:text-heading-lg text-balance">
-            Be ready when someone asks for proof
-          </h2>
-          <p className="mt-5 max-w-xl text-body-lg opacity-75 text-pretty">
-            See the cybersecurity of your whole product portfolio in one place, and answer regulators, customers and
-            the board with confidence.
-          </p>
+        <div className="relative isolate flex flex-col items-center overflow-hidden rounded-4xl bg-primary px-6 py-16 text-center text-primary-foreground md:py-24">
+          <img
+            src={ctaWavesImg}
+            alt=""
+            width={1920}
+            height={640}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 -z-10 size-full object-cover object-right opacity-60 dark:hidden"
+          />
+          <h2 className="max-w-3xl text-heading-md md:text-heading-lg text-balance">{finalCta.title}</h2>
+          <p className="mt-5 max-w-xl text-body-lg opacity-75 text-pretty">{finalCta.body}</p>
           <ButtonLink
-            href={mailto(CONTACT_SUBJECT)}
+            href={mailto(CTA.subject)}
             size="lg"
             className="mt-10 bg-primary-foreground text-primary hover:bg-primary-foreground/90"
           >
-            Talk to us
+            {CTA.label}
             <ArrowRight />
           </ButtonLink>
         </div>
@@ -548,12 +470,17 @@ export function Footer() {
       <div className="container-page flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
         <div className="flex flex-col gap-3">
           <Logo />
-          <p className="max-w-md text-caption text-muted-foreground">
-            Cyvidence helps companies that build digital products understand, improve and prove their cybersecurity. It does not
-            replace formal conformity assessment where the law requires one.
-          </p>
+          <p className="max-w-md text-caption text-muted-foreground">{footer.disclaimer}</p>
         </div>
-        <p className="text-caption text-muted-foreground">© {new Date().getFullYear()} Cyvidence</p>
+        <div className="flex flex-col gap-2 md:items-end">
+          <a
+            href={mailto(PARTNER_SUBJECT)}
+            className="text-label-md text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {footer.partnerLabel}
+          </a>
+          <p className="text-caption text-muted-foreground">© {new Date().getFullYear()} Cyvidence</p>
+        </div>
       </div>
     </footer>
   );
