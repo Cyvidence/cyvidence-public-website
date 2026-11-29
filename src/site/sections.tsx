@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { ArrowDown, ArrowRight, CalendarClock, Check } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, CalendarClock, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
+  APP_URL,
   CRA_FULL_APPLICATION,
   CTA,
-  PARTNER_SUBJECT,
+  LOGIN_LABEL,
   audiences,
   categories,
   different,
@@ -14,7 +15,7 @@ import {
   footer,
   hero,
   how,
-  mailto,
+  site,
   moment,
   objections,
   promised,
@@ -27,11 +28,11 @@ import { SoftwareVisual } from "./release-timeline";
 import { HeroMock } from "./hero-mock";
 import { Logo } from "./logo";
 import { ProductRecord } from "./product-record";
+import { useWalkthrough } from "./walkthrough";
 // Imagery is generated in Figma (file "Cyvidence Marketing Imagery") and exported as WebP. See WEBSITE.md.
 import boardReviewImg from "@/assets/images/board-review.webp";
 import ctaWavesImg from "@/assets/images/cta-waves.webp";
 import manufacturerImg from "@/assets/images/manufacturer.webp";
-import shiftShieldImg from "@/assets/images/shift-shield.webp";
 import softwareImg from "@/assets/images/software.webp";
 
 const audienceImages = { manufacturer: manufacturerImg, software: softwareImg } as const;
@@ -65,54 +66,59 @@ const fmtDate = (iso: string) => {
 
 export function Nav() {
   return (
-    <header className="material-glass sticky top-0 z-50 border-b border-border">
+    <header className="dark sticky top-0 z-50 border-b border-border text-foreground backdrop-blur-xl [background:color-mix(in_srgb,var(--background)_82%,transparent)]">
       <div className="container-page flex h-16 items-center gap-8">
         <a href="#top" aria-label="Cyvidence home">
           <Logo />
         </a>
         <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
-          {[
-            ["Why now", "#why-now"],
-            ["How it works", "#how"],
-            ["Regulations", "#regulations"],
-            ["Who it is for", "#who"],
-          ].map(([label, href]) => (
-            <a key={href} href={href} className="text-label-md text-muted-foreground transition-colors hover:text-foreground">
-              {label}
+          {footer.columns[0].links.map((l) => (
+            <a key={l.href} href={l.href} className="text-label-md text-muted-foreground transition-colors hover:text-foreground">
+              {l.label}
             </a>
           ))}
         </nav>
-        <ButtonLink href={mailto(CTA.subject)} size="sm" className="ml-auto">
-          {CTA.label}
+        <ButtonLink href={APP_URL} size="sm" variant="outline" className="ml-auto">
+          {LOGIN_LABEL}
         </ButtonLink>
       </div>
     </header>
   );
 }
 
-// 1. What is this, is it for me?
+// 1. What is this, is it for me? Dark split hero: the claim on the left, the real portfolio view on the right,
+// angled into the page and cropped by the viewport edge, lit from behind.
 export function Hero() {
   const days = daysUntil(CRA_FULL_APPLICATION);
+  const openWalkthrough = useWalkthrough();
   return (
-    <section id="top" className="overflow-hidden pt-20 pb-24 md:pt-28">
-      <div className="container-page flex flex-col items-center text-center">
-        <Badge variant="outline" className="mb-6 h-7 gap-1.5 px-3 text-label-sm">
-          <CalendarClock aria-hidden />
-          {days > 0 ? `The Cyber Resilience Act applies in full in ${days} days` : "The Cyber Resilience Act now applies in full"}
-        </Badge>
-        <h1 className="max-w-4xl text-heading-md sm:text-heading-lg lg:text-display-xl text-balance">{hero.title}</h1>
-        <p className="mt-6 max-w-2xl text-body-lg text-muted-foreground text-pretty">{hero.lead}</p>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={mailto(CTA.subject)} size="lg">
-            {CTA.label}
-            <ArrowRight />
-          </ButtonLink>
-          <ButtonLink href="#how" size="lg" variant="outline">
-            {hero.secondary}
-          </ButtonLink>
+    <section id="top" className="dark relative isolate -mt-16 overflow-hidden bg-background pt-16 text-foreground">
+      <div className="container-page grid items-center gap-14 pt-16 pb-20 md:pt-24 lg:min-h-[min(calc(100svh-4rem),880px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:py-24">
+        <div className="flex flex-col items-start">
+          <Badge variant="outline" className="mb-8 h-7 gap-1.5 px-3 text-label-sm">
+            <CalendarClock aria-hidden />
+            {days > 0 ? `The Cyber Resilience Act applies in full in ${days} days` : "The Cyber Resilience Act now applies in full"}
+          </Badge>
+          <h1 className="text-heading-md sm:text-heading-lg xl:text-heading-xl text-balance">{hero.title}</h1>
+          <p className="mt-6 max-w-md text-body-lg text-muted-foreground text-pretty">{hero.lead}</p>
+          <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Button size="lg" onClick={openWalkthrough}>
+              {CTA.label}
+              <ArrowRight />
+            </Button>
+            <ButtonLink href="#how" size="lg" variant="ghost">
+              {hero.secondary}
+            </ButtonLink>
+          </div>
         </div>
-        <div className="mt-16 w-full max-w-5xl md:mt-20">
-          <HeroMock />
+        <div className="relative lg:w-[880px] lg:[perspective:2400px]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -inset-x-24 -inset-y-32 -z-10 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--foreground)_14%,transparent),transparent)]"
+          />
+          <div className="lg:origin-left lg:[transform:rotateY(-16deg)_rotateX(5deg)]">
+            <HeroMock />
+          </div>
         </div>
       </div>
     </section>
@@ -122,21 +128,14 @@ export function Hero() {
 // 2. Why now? One statement and the dated milestones behind it.
 export function Shift() {
   return (
-    <section id="why-now" className="dark relative overflow-hidden bg-background py-24 text-foreground md:py-32">
-      <img
-        src={shiftShieldImg}
-        alt=""
-        width={1536}
-        height={864}
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute top-0 right-0 hidden w-[min(62%,980px)] select-none [mask-image:linear-gradient(to_right,transparent,black_35%,black_70%,transparent),linear-gradient(to_bottom,black_60%,transparent)] [mask-composite:intersect] lg:block"
-      />
-      <div className="container-page relative">
-        <div className="flex max-w-xl flex-col gap-5">
-          <Eyebrow>{shift.eyebrow}</Eyebrow>
-          <h2 className="text-heading-md md:text-heading-lg text-balance">{shift.title}</h2>
-          <p className="text-body-lg text-muted-foreground text-pretty">{shift.lead}</p>
+    <section id="why-now" className="border-b border-border bg-muted/50 py-24 md:py-32">
+      <div className="container-page">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
+          <div className="flex flex-col gap-4">
+            <Eyebrow>{shift.eyebrow}</Eyebrow>
+            <h2 className="text-heading-md md:text-heading-lg text-balance">{shift.title}</h2>
+          </div>
+          <p className="text-body-lg text-muted-foreground text-pretty lg:pt-10">{shift.lead}</p>
         </div>
 
         <ol className="mt-16 grid border-t border-border sm:grid-cols-2 lg:grid-cols-7">
@@ -435,6 +434,7 @@ export function Audiences() {
 
 // 9. What next?
 export function FinalCta() {
+  const openWalkthrough = useWalkthrough();
   return (
     <section className="pb-24">
       <div className="container-page">
@@ -450,14 +450,14 @@ export function FinalCta() {
           />
           <h2 className="max-w-3xl text-heading-md md:text-heading-lg text-balance">{finalCta.title}</h2>
           <p className="mt-5 max-w-xl text-body-lg opacity-75 text-pretty">{finalCta.body}</p>
-          <ButtonLink
-            href={mailto(CTA.subject)}
+          <Button
             size="lg"
+            onClick={openWalkthrough}
             className="mt-10 bg-primary-foreground text-primary hover:bg-primary-foreground/90"
           >
             {CTA.label}
             <ArrowRight />
-          </ButtonLink>
+          </Button>
         </div>
       </div>
     </section>
@@ -466,20 +466,45 @@ export function FinalCta() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-border py-12">
-      <div className="container-page flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-        <div className="flex flex-col gap-3">
+    <footer className="border-t border-border bg-muted/40">
+      <div className="container-page grid gap-12 py-16 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-8">
+        <div className="flex flex-col gap-4">
           <Logo />
-          <p className="max-w-md text-caption text-muted-foreground">{footer.disclaimer}</p>
-        </div>
-        <div className="flex flex-col gap-2 md:items-end">
+          <p className="max-w-xs text-body-md text-muted-foreground">{footer.tagline}</p>
           <a
-            href={mailto(PARTNER_SUBJECT)}
-            className="text-label-md text-muted-foreground transition-colors hover:text-foreground"
+            href={`mailto:${site.contactEmail}`}
+            className="self-start text-label-md text-foreground underline-offset-4 hover:underline"
           >
-            {footer.partnerLabel}
+            {site.contactEmail}
           </a>
-          <p className="text-caption text-muted-foreground">© {new Date().getFullYear()} Cyvidence</p>
+        </div>
+        {footer.columns.map((col) => (
+          <nav key={col.title} aria-label={col.title} className="flex flex-col gap-4">
+            <p className="text-label-md text-foreground">{col.title}</p>
+            <ul className="flex flex-col gap-3">
+              {col.links.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} className="text-body-sm text-muted-foreground transition-colors hover:text-foreground">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <div className="border-t border-border">
+        <div className="container-page flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between md:gap-12">
+          <p className="max-w-2xl text-caption text-muted-foreground">
+            © {new Date().getFullYear()} Cyvidence. {footer.disclaimer}
+          </p>
+          <a
+            href="#top"
+            className="inline-flex shrink-0 items-center gap-1.5 text-label-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowUp className="size-3.5" aria-hidden />
+            {footer.backToTop}
+          </a>
         </div>
       </div>
     </footer>

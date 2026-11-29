@@ -6,9 +6,10 @@ import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox, Input, Switch } from "@/components/ui/form";
+import { Dialog } from "@/components/ui/dialog";
+import { Checkbox, Input, Switch, Textarea } from "@/components/ui/form";
 import { Gate } from "@/site/gate";
-import { Logo } from "@/site/logo";
+import { Logo, LogoMark } from "@/site/logo";
 
 // Living reference of the design system. Every swatch and component here is the real code.
 
@@ -26,6 +27,23 @@ const textStyles = [
 
 const variants = ["default", "secondary", "outline", "ghost", "destructive"] as const;
 const sizes = ["sm", "default", "lg"] as const;
+
+function DialogDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Open dialog
+      </Button>
+      <Dialog open={open} onOpenChange={setOpen} title="Book a walkthrough" description="Native dialog: Escape and a backdrop click close it.">
+        <div className="flex flex-col gap-4">
+          <Input label="Work email" placeholder="name@company.com" />
+          <Button onClick={() => setOpen(false)}>Send request</Button>
+        </div>
+      </Dialog>
+    </>
+  );
+}
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -137,6 +155,7 @@ function DesignPage() {
           <Input label="Email" placeholder="name@company.com" helper="We never share your email." />
           <Input label="Email" defaultValue="not-an-email" error="Enter a valid email address." />
           <Input label="Disabled" placeholder="name@company.com" disabled />
+          <Textarea label="Message" placeholder="Optional" rows={3} />
           <div className="flex flex-col gap-4 pt-7">
             <Checkbox label="Remember me" defaultChecked />
             <Checkbox label="Disabled" disabled />
@@ -153,6 +172,20 @@ function DesignPage() {
           <Alert variant="success" title="Release approved">Version 2.4 passed the AI audit with no open gaps.</Alert>
           <Alert variant="warning" title="Evidence expiring">Two supplier declarations expire within 30 days.</Alert>
           <Alert variant="destructive" title="Upload failed">The file could not be verified. Try again.</Alert>
+        </div>
+      </Section>
+
+      <Section title="Dialog">
+        <DialogDemo />
+      </Section>
+
+      <Section title="Logo">
+        <div className="flex flex-wrap items-center gap-10">
+          <Logo />
+          <LogoMark className="size-12" />
+          <span className="dark flex size-16 items-center justify-center rounded-2xl bg-background text-foreground">
+            <LogoMark className="size-9" />
+          </span>
         </div>
       </Section>
 

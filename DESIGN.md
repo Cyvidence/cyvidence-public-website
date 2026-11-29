@@ -18,7 +18,7 @@ The original Figma file ("UI design system") is a frozen snapshot and is not kep
 5. Type weights: Regular for text, Medium for labels and buttons, Semi Bold for headings. Headings carry tight tracking.
 6. Sentence case everywhere. No em dashes in copy. No exclamation marks.
 7. Motion 150 to 250 ms, ease-out. Respect `prefers-reduced-motion` (handled globally).
-8. Sticky navigation uses `material-glass`.
+8. Sticky navigation is dark glass on every page (`dark` scope, background at 82% with blur) and overlaps the dark hero.
 9. Light and dark are both first-class. Dark follows the OS automatically; any section can force dark with `className="dark"`.
 
 ## Color tokens (CSS variables, Tailwind utilities)
@@ -70,7 +70,9 @@ Headlines are responsive: `text-heading-md md:text-heading-lg`, hero `text-headi
 - `Badge`: default | secondary | outline | success | warning | info | destructive. 22px pill.
 - `Card` (+ Header, Title, Description, Content, Footer): radius 2xl, padding 24, shadow-md. Footer actions right-aligned, primary last.
 - `Alert`: info | success | warning | destructive, with `title` and optional children.
-- `Input` (label, helper, error), `Checkbox` (label), `Switch` (iOS-style, for instant settings).
+- `Input` (label, helper, error), `Textarea` (label, helper), `Checkbox` (label), `Switch` (iOS-style, for instant settings).
+- `Dialog`: native `<dialog>` modal with title, optional description and close button. Radius 3xl, shadow xl, blurred backdrop. Escape and a backdrop click close it.
+- Logo: `LogoMark` / `Logo` in `src/site/logo.tsx`, concept B "Verified seal" from the Figma file "Cyvidence Logo Concepts". The mark follows the text color; the favicon is the mark on a graphite tile.
 
 ## Content rules for the public site
 - Positioning, audience, storyline, voice and page outlines live in `WEBSITE.md`. Start every copy change there.
