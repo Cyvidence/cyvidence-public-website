@@ -84,6 +84,14 @@ Visual rules live in `DESIGN.md`. Mark anything not yet confirmed by the owner w
 - **Primary CTA:** Book a walkthrough (a light demo with a sample portfolio, by email for now).
   Secondary: See how it works (anchor).
 
+## Imagery
+- All marketing images are generated in Figma, in the file "Cyvidence Marketing Imagery" (team folder), never
+  with other tools. Look: monochrome graphite and silver, Apple-like studio light, no text or logos in images.
+- Export from Figma, convert to WebP (max 1920 px wide), save under `src/assets/images/`.
+- Product screens stay real UI built in code (hero portfolio, product record, release timeline), not pictures.
+- Current use: Why now (glass shield), quarterly review (security leader at dusk), Who it is for (industrial
+  facility, portfolio network), final call to action (glass waves, light mode only).
+
 ## Homepage outline (v2, live)
 
 | # | Section | Reader's question | Format |

@@ -198,11 +198,13 @@ export const audiences = {
   items: [
     {
       title: "Connected-product manufacturers",
+      image: "manufacturer" as const,
       text: "Machines, gateways, building and energy systems. Firmware, apps and cloud services in one portfolio.",
       chips: ["Industrial machinery", "Automation", "Building technology", "Energy", "Marine", "Medical devices"],
     },
     {
       title: "Software companies selling into the EU",
+      image: "software" as const,
       text: "SaaS, apps and platforms that fall under the same rules, including suppliers to banks and insurers.",
       chips: ["SaaS platforms", "Mobile and desktop apps", "IoT and cloud platforms", "Embedded software"],
     },

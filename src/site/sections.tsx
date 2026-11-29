@@ -27,6 +27,14 @@ import { SoftwareVisual } from "./release-timeline";
 import { HeroMock } from "./hero-mock";
 import { Logo } from "./logo";
 import { ProductRecord } from "./product-record";
+// Imagery is generated in Figma (file "Cyvidence Marketing Imagery") and exported as WebP. See WEBSITE.md.
+import boardReviewImg from "@/assets/images/board-review.webp";
+import ctaWavesImg from "@/assets/images/cta-waves.webp";
+import manufacturerImg from "@/assets/images/manufacturer.webp";
+import shiftShieldImg from "@/assets/images/shift-shield.webp";
+import softwareImg from "@/assets/images/software.webp";
+
+const audienceImages = { manufacturer: manufacturerImg, software: softwareImg } as const;
 
 // Section order and copy follow the homepage outline in WEBSITE.md. Each section answers one reader question
 // and ends with a bridge line that sets up the next one.
@@ -114,14 +122,21 @@ export function Hero() {
 // 2. Why now? One statement and the dated milestones behind it.
 export function Shift() {
   return (
-    <section id="why-now" className="dark bg-background py-24 text-foreground md:py-32">
-      <div className="container-page">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
-          <div className="flex flex-col gap-4">
-            <Eyebrow>{shift.eyebrow}</Eyebrow>
-            <h2 className="text-heading-md md:text-heading-lg text-balance">{shift.title}</h2>
-          </div>
-          <p className="text-body-lg text-muted-foreground text-pretty lg:pt-10">{shift.lead}</p>
+    <section id="why-now" className="dark relative overflow-hidden bg-background py-24 text-foreground md:py-32">
+      <img
+        src={shiftShieldImg}
+        alt=""
+        width={1536}
+        height={864}
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute top-0 right-0 hidden w-[min(62%,980px)] select-none [mask-image:linear-gradient(to_right,transparent,black_35%,black_70%,transparent),linear-gradient(to_bottom,black_60%,transparent)] [mask-composite:intersect] lg:block"
+      />
+      <div className="container-page relative">
+        <div className="flex max-w-xl flex-col gap-5">
+          <Eyebrow>{shift.eyebrow}</Eyebrow>
+          <h2 className="text-heading-md md:text-heading-lg text-balance">{shift.title}</h2>
+          <p className="text-body-lg text-muted-foreground text-pretty">{shift.lead}</p>
         </div>
 
         <ol className="mt-16 grid border-t border-border sm:grid-cols-2 lg:grid-cols-7">
@@ -157,8 +172,8 @@ export function Shift() {
 export function Moment() {
   return (
     <section id="problem" className="py-24 md:py-32">
-      <div className="container-page">
-        <div className="mx-auto max-w-3xl">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <div>
           <Eyebrow>{moment.eyebrow}</Eyebrow>
           <h2 className="mt-4 text-heading-md md:text-heading-lg text-balance">{moment.title}</h2>
           <div className="mt-10 flex flex-col gap-2 border-l-2 border-foreground pl-6">
@@ -171,6 +186,15 @@ export function Moment() {
           <p className="mt-10 text-body-lg text-muted-foreground text-pretty">{moment.body}</p>
           <Bridge>{moment.bridge}</Bridge>
         </div>
+        <img
+          src={boardReviewImg}
+          alt="A security leader reviewing a status dashboard in an office at dusk"
+          width={1536}
+          height={864}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[4/3] w-full rounded-3xl object-cover object-[60%_center] shadow-lg"
+        />
       </div>
     </section>
   );
@@ -383,6 +407,15 @@ export function Audiences() {
         <div className="grid gap-12 md:grid-cols-2 md:gap-16">
           {audiences.items.map((a) => (
             <div key={a.title} className="flex flex-col gap-4">
+              <img
+                src={audienceImages[a.image]}
+                alt=""
+                width={1200}
+                height={675}
+                loading="lazy"
+                decoding="async"
+                className="mb-2 aspect-[16/9] w-full rounded-2xl object-cover"
+              />
               <h3 className="text-heading-sm text-balance">{a.title}</h3>
               <p className="text-body-lg text-muted-foreground text-pretty">{a.text}</p>
               <div className="flex flex-wrap gap-2">
@@ -405,7 +438,16 @@ export function FinalCta() {
   return (
     <section className="pb-24">
       <div className="container-page">
-        <div className="flex flex-col items-center rounded-4xl bg-primary px-6 py-16 text-center text-primary-foreground md:py-24">
+        <div className="relative isolate flex flex-col items-center overflow-hidden rounded-4xl bg-primary px-6 py-16 text-center text-primary-foreground md:py-24">
+          <img
+            src={ctaWavesImg}
+            alt=""
+            width={1920}
+            height={640}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 -z-10 size-full object-cover object-right opacity-60 dark:hidden"
+          />
           <h2 className="max-w-3xl text-heading-md md:text-heading-lg text-balance">{finalCta.title}</h2>
           <p className="mt-5 max-w-xl text-body-lg opacity-75 text-pretty">{finalCta.body}</p>
           <ButtonLink
