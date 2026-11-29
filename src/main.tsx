@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles/globals.css";
 import { Gate } from "./site/gate";
+import { WalkthroughProvider } from "./site/walkthrough";
 import { Audiences, FinalCta, Footer, Hero, HowItWorks, Moment, Nav, Objections, PromisedLand, Regulations, Shift } from "./site/sections";
 
 function Home() {
@@ -30,7 +31,9 @@ function Home() {
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Gate>
-      <Home />
+      <WalkthroughProvider>
+        <Home />
+      </WalkthroughProvider>
     </Gate>
   </StrictMode>,
 );

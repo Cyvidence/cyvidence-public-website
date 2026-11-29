@@ -81,23 +81,25 @@ Visual rules live in `DESIGN.md`. Mark anything not yet confirmed by the owner w
 - **Partners** (planned, moved off the homepage): security consultancies, auditors, testing labs. Linked from
   the footer until the page exists.
 - **For leadership** (idea, later): a board-facing page or one-page brief the CISO can forward.
-- **Primary CTA:** Book a walkthrough (a light demo with a sample portfolio, by email for now).
-  Secondary: See how it works (anchor).
+- **Primary CTA:** Book a walkthrough. Opens a form (name, company, work email, role, optional note); not
+  connected to a backend yet, sending only shows the confirmation. Used in the hero and the final panel.
+- **Secondary:** See how it works (anchor).
+- **Nav:** Log in, linking to the product at app.cyvidence.com.
 
 ## Imagery
 - All marketing images are generated in Figma, in the file "Cyvidence Marketing Imagery" (team folder), never
   with other tools. Look: monochrome graphite and silver, Apple-like studio light, no text or logos in images.
 - Export from Figma, convert to WebP (max 1920 px wide), save under `src/assets/images/`.
 - Product screens stay real UI built in code (hero portfolio, product record, release timeline), not pictures.
-- Current use: Why now (glass shield), quarterly review (security leader at dusk), Who it is for (industrial
-  facility, portfolio network), final call to action (glass waves, light mode only).
+- Current use: quarterly review (security leader at dusk), Who it is for (industrial facility, portfolio network),
+  final call to action (glass waves, light mode only). The hero shows the product, not a picture.
 
 ## Homepage outline (v2, live)
 
 | # | Section | Reader's question | Format |
 |---|---|---|---|
-| 1 | Hero | What is this, is it for me? | Headline, subhead, CRA countdown badge, portfolio view |
-| 2 | The shift | Why now? | One statement plus compact dated timeline |
+| 1 | Hero | What is this, is it for me? | Dark split: claim left, angled portfolio view right, cropped by the edge |
+| 2 | The shift | Why now? | Light section: statement plus compact dated timeline |
 | 3 | The moment it hurts | Do you get my situation? | Short text-led scene |
 | 4 | Promised land | What would good look like? | One product record, shown large |
 | 5 | How it works | How do I get there? | Numbered sequence of four steps; integrations diagram inside step 4 |
@@ -111,7 +113,7 @@ Visual rules live in `DESIGN.md`. Mark anything not yet confirmed by the owner w
 - Subhead: Cyvidence is the system of record for product cybersecurity. Built for CISOs and CIOs who answer to
   the board for products sold in the EU.
 - Badge: The Cyber Resilience Act applies in full in N days
-- Buttons: Book a walkthrough (primary), See how it works
+- Buttons: Book a walkthrough (primary, opens the form), See how it works
 
 **2. The shift**
 - Headline: Product cybersecurity is now a board-level obligation

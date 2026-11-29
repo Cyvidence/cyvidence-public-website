@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-// Input, Checkbox and Switch, matching the Figma components.
+// Input, Textarea, Checkbox and Switch, matching the Figma components.
 
 type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
   label?: string;
@@ -33,6 +33,32 @@ export function Input({ className, label, helper, error, id, ...props }: InputPr
       {(error || helper) && (
         <p className={cn("text-caption", error ? "text-destructive" : "text-muted-foreground")}>{error ?? helper}</p>
       )}
+    </div>
+  );
+}
+
+type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & { label?: string; helper?: string };
+
+export function Textarea({ className, label, helper, id, ...props }: TextareaProps) {
+  const autoId = React.useId();
+  const fieldId = id ?? autoId;
+  return (
+    <div className="flex flex-col gap-1.5">
+      {label && (
+        <label htmlFor={fieldId} className="text-label-md text-foreground">
+          {label}
+        </label>
+      )}
+      <textarea
+        id={fieldId}
+        className={cn(
+          "min-h-24 w-full resize-y rounded-lg border border-input bg-background px-3 py-2 text-body-sm text-foreground shadow-xs transition-shadow placeholder:text-muted-foreground",
+          "focus-visible:border-ring focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--ring)_35%,transparent)] focus-visible:outline-none",
+          className,
+        )}
+        {...props}
+      />
+      {helper && <p className="text-caption text-muted-foreground">{helper}</p>}
     </div>
   );
 }

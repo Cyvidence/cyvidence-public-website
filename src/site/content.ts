@@ -111,7 +111,9 @@ export const toolGroups = [
 // Homepage copy. The storyline and its reasoning live in WEBSITE.md; change it there first.
 // ---------------------------------------------------------------------------
 
-export const CTA = { label: "Book a walkthrough", subject: "Walkthrough request" };
+export const CTA = { label: "Book a walkthrough" };
+export const APP_URL = "https://app.cyvidence.com";
+export const LOGIN_LABEL = "Log in";
 export const PARTNER_SUBJECT = "Partnership";
 
 export const hero = {
@@ -216,8 +218,47 @@ export const finalCta = {
   body: "A short walkthrough with a sample portfolio: readiness, open risks and the evidence behind them.",
 };
 
+// The walkthrough request form. Not connected to a backend yet: submitting shows the confirmation only.
+export const walkthrough = {
+  title: "Book a walkthrough",
+  description: "We show Cyvidence with a sample portfolio and answer your questions. Leave your details and we will email you to find a time.",
+  fields: {
+    name: "Name",
+    email: "Work email",
+    company: "Company",
+    role: "Role",
+    rolePlaceholder: "e.g. CISO, CIO, Head of product security",
+    note: "What would you like to see?",
+    notePlaceholder: "Optional",
+  },
+  submit: "Send request",
+  sentTitle: "Request sent",
+  sentBody: (name: string) => `Thanks${name ? `, ${name}` : ""}. We will email you to find a time for the walkthrough.`,
+  close: "Close",
+};
+
 export const footer = {
+  tagline: "The system of record for product cybersecurity.",
+  columns: [
+    {
+      title: "Product",
+      links: [
+        { label: "Why now", href: "#why-now" },
+        { label: "How it works", href: "#how" },
+        { label: "Regulations", href: "#regulations" },
+        { label: "Who it is for", href: "#who" },
+      ],
+    },
+    {
+      title: "Company",
+      links: [
+        { label: "Security partners", href: mailto(PARTNER_SUBJECT) },
+        { label: "Contact", href: `mailto:${site.contactEmail}` },
+        { label: LOGIN_LABEL, href: APP_URL },
+      ],
+    },
+  ],
   disclaimer:
     "Cyvidence helps companies that build digital products understand, improve and prove their cybersecurity. It does not replace formal conformity assessment where the law requires one.",
-  partnerLabel: "Security partners",
+  backToTop: "Back to top",
 };
