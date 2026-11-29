@@ -73,8 +73,7 @@ Headlines are responsive: `text-heading-md md:text-heading-lg`, hero `text-headi
 - `Input` (label, helper, error), `Checkbox` (label), `Switch` (iOS-style, for instant settings).
 
 ## Content rules for the public site
-- Audience: CISOs and CIOs at product manufacturers. Speak in outcomes (understand, assess, act, document the product portfolio), not documentation mechanics.
-- Storyline: outcome hero with CRA countdown, platform pillars, why it matters, integrations (developers keep their tools), why now, one record for every regulation, who it is for, call to action.
+- Positioning, audience, storyline, voice and page outlines live in `WEBSITE.md`. Start every copy change there.
 - Benefits stay qualitative until pilots give real numbers. Tool names in integrations are examples, never claims of shipped integrations.
 - Do not publish pricing, fundraising, financial projections, market sizing, competitor names or team details unless the owner asks.
 - Never claim certification or "CRA compliant". Use evidence, readiness, verified, audit-ready.
